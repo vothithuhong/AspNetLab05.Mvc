@@ -1,0 +1,30 @@
+@model List<AspNetLab05.Mvc.ViewModels.HealthItemViewModel>
+
+<h2>Health Check - /health/ready</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Check</th>
+            <th>Status</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Check</td>
+
+                <td>
+                    <span class="badge bg-success">
+                        @item.Status
+                    </span>
+                </td>
+
+                <td>@item.Description</td>
+            </tr>
+        }
+    </tbody>
+</table>

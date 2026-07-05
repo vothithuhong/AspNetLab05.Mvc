@@ -1,0 +1,45 @@
+@model List<AuditLogViewModel>
+
+<h2>Audit Logs</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Level</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Time</td>
+
+            <td>
+                @if (item.Level == "Information")
+                {
+                    <span class="text-primary">
+                        @item.Level
+                    </span>
+                }
+                else if (item.Level == "Warning")
+                {
+                    <span class="text-warning">
+                        @item.Level
+                    </span>
+                }
+                else
+                {
+                    <span class="text-danger">
+                        @item.Level
+                    </span>
+                }
+            </td>
+
+            <td>@item.Message</td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,20 @@
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Title</td>
+        <td>@item.DeletedAt</td>
+        <td>
+            <form asp-action="Restore"
+                  asp-route-id="@item.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Restore
+                </button>
+            </form>
+        </td>
+    </tr>
+}

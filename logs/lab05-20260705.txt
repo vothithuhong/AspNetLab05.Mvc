@@ -1,0 +1,147 @@
+2026-07-05 17:35:15.611 +07:00 [INF] Application is shutting down...
+2026-07-05 17:35:21.077 +07:00 [INF] User profile is available. Using 'C:\Users\acer\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-05 17:35:21.294 +07:00 [INF] Now listening on: http://localhost:5006
+2026-07-05 17:35:21.299 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-05 17:35:21.301 +07:00 [INF] Hosting environment: Development
+2026-07-05 17:35:21.303 +07:00 [INF] Content root path: C:\Users\acer\Documents\AspNetLab05.Mvc
+2026-07-05 17:35:24.004 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/AuditLogs - null null
+2026-07-05 17:35:24.052 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.AuditLogsController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:35:24.067 +07:00 [INF] Route matched with {action = "Index", controller = "AuditLogs"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller AspNetLab05.Mvc.Controllers.AuditLogsController (AspNetWeek2.Mvc).
+2026-07-05 17:35:24.123 +07:00 [INF] Executing ViewResult, running view Index.
+2026-07-05 17:35:24.283 +07:00 [INF] Executed ViewResult - view Index executed in 154.9286ms.
+2026-07-05 17:35:24.299 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.AuditLogsController.Index (AspNetWeek2.Mvc) in 227.52ms
+2026-07-05 17:35:24.305 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.AuditLogsController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:35:24.317 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/AuditLogs - 200 null text/html; charset=utf-8 314.7032ms
+2026-07-05 17:36:14.218 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/Books - null null
+2026-07-05 17:36:14.225 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:36:14.252 +07:00 [INF] Route matched with {action = "Index", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller AspNetLab05.Mvc.Controllers.BooksController (AspNetWeek2.Mvc).
+2026-07-05 17:36:15.305 +07:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `b`.`Id`, `b`.`Title`, `b`.`Price`, `b`.`StockQuantity`, `b`.`CreatedAt`
+FROM `Books` AS `b`
+WHERE NOT (`b`.`IsDeleted`)
+ORDER BY `b`.`CreatedAt` DESC
+2026-07-05 17:36:15.350 +07:00 [INF] Executing ViewResult, running view Index.
+2026-07-05 17:36:15.361 +07:00 [INF] Executed ViewResult - view Index executed in 13.0433ms.
+2026-07-05 17:36:15.364 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.BooksController.Index (AspNetWeek2.Mvc) in 1110.0039ms
+2026-07-05 17:36:15.369 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:36:15.389 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/Books - 200 null text/html; charset=utf-8 1171.5438ms
+2026-07-05 17:36:23.714 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/Books/Detail/1 - null null
+2026-07-05 17:36:23.718 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Detail (AspNetWeek2.Mvc)'
+2026-07-05 17:36:23.743 +07:00 [INF] Route matched with {action = "Detail", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Detail(Int32) on controller AspNetLab05.Mvc.Controllers.BooksController (AspNetWeek2.Mvc).
+2026-07-05 17:36:23.976 +07:00 [INF] Executed DbCommand (86ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `b`.`Id`, `b`.`Title`, `b`.`Author`, `b`.`Price`, `b`.`StockQuantity`, `b`.`Description`, `b`.`CreatedAt`, `b`.`UpdatedAt`
+FROM `Books` AS `b`
+WHERE NOT (`b`.`IsDeleted`) AND (`b`.`Id` = @__id_0)
+LIMIT 1
+2026-07-05 17:36:23.982 +07:00 [INF] Executing ViewResult, running view Detail.
+2026-07-05 17:36:23.994 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.BooksController.Detail (AspNetWeek2.Mvc) in 249.7173ms
+2026-07-05 17:36:23.997 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Detail (AspNetWeek2.Mvc)'
+2026-07-05 17:36:24.002 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The model item passed into the ViewDataDictionary is of type 'AspNetLab05.Mvc.ViewModels.BookDetailViewModel', but this ViewDataDictionary instance requires a model item of type 'AspNetLab05.Mvc.ViewModels.BookListItemViewModel'.
+   at lambda_method49(Closure, ViewDataDictionary)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorPagePropertyActivator.Activate(Object page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-07-05 17:36:24.055 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/Books/Detail/1 - 500 null text/html; charset=utf-8 341.1087ms
+2026-07-05 17:36:37.751 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/Books/Create - null null
+2026-07-05 17:36:37.755 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc)'
+2026-07-05 17:36:37.758 +07:00 [INF] Route matched with {action = "Create", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Create() on controller AspNetLab05.Mvc.Controllers.BooksController (AspNetWeek2.Mvc).
+2026-07-05 17:36:37.787 +07:00 [INF] Executing ViewResult, running view Create.
+2026-07-05 17:36:37.853 +07:00 [INF] Executed ViewResult - view Create executed in 67.8886ms.
+2026-07-05 17:36:37.854 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc) in 93.0823ms
+2026-07-05 17:36:37.855 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc)'
+2026-07-05 17:36:37.856 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/Books/Create - 200 null text/html; charset=utf-8 105.5959ms
+2026-07-05 17:36:48.444 +07:00 [INF] Request starting HTTP/1.1 POST http://localhost:5006/Books/Create - application/x-www-form-urlencoded 240
+2026-07-05 17:36:48.451 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc)'
+2026-07-05 17:36:48.489 +07:00 [INF] Route matched with {action = "Create", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(BookCreateViewModel) on controller AspNetLab05.Mvc.Controllers.BooksController (AspNetWeek2.Mvc).
+2026-07-05 17:36:48.564 +07:00 [WRN] Create book validation error: The value '' is invalid.
+2026-07-05 17:36:48.566 +07:00 [WRN] Create book validation error: The Title field is required.
+2026-07-05 17:36:48.567 +07:00 [WRN] Create book validation error: The Author field is required.
+2026-07-05 17:36:48.568 +07:00 [WRN] Create book validation error: The value '' is invalid.
+2026-07-05 17:36:48.569 +07:00 [INF] Executing ViewResult, running view Create.
+2026-07-05 17:36:48.579 +07:00 [INF] Executed ViewResult - view Create executed in 9.6718ms.
+2026-07-05 17:36:48.580 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc) in 87.4532ms
+2026-07-05 17:36:48.582 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc)'
+2026-07-05 17:36:48.583 +07:00 [INF] Request finished HTTP/1.1 POST http://localhost:5006/Books/Create - 200 null text/html; charset=utf-8 139.3341ms
+2026-07-05 17:36:59.973 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/Books/Create - null null
+2026-07-05 17:36:59.976 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc)'
+2026-07-05 17:36:59.978 +07:00 [INF] Route matched with {action = "Create", controller = "Books"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Create() on controller AspNetLab05.Mvc.Controllers.BooksController (AspNetWeek2.Mvc).
+2026-07-05 17:37:00.002 +07:00 [INF] Executing ViewResult, running view Create.
+2026-07-05 17:37:00.008 +07:00 [INF] Executed ViewResult - view Create executed in 5.6858ms.
+2026-07-05 17:37:00.011 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc) in 30.8396ms
+2026-07-05 17:37:00.015 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Create (AspNetWeek2.Mvc)'
+2026-07-05 17:37:00.018 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/Books/Create - 200 null text/html; charset=utf-8 45.4615ms
+2026-07-05 17:37:02.161 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/health/ready - null null
+2026-07-05 17:37:02.164 +07:00 [INF] Executing endpoint 'Health checks'
+2026-07-05 17:37:02.241 +07:00 [INF] Executed endpoint 'Health checks'
+2026-07-05 17:37:02.242 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/health/ready - 200 null text/plain 81.0912ms
+2026-07-05 17:37:05.977 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/health - null null
+2026-07-05 17:37:05.980 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.HealthController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:37:05.992 +07:00 [INF] Route matched with {action = "Index", controller = "Health"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller AspNetLab05.Mvc.Controllers.HealthController (AspNetWeek2.Mvc).
+2026-07-05 17:37:06.057 +07:00 [INF] Executing ViewResult, running view Index.
+2026-07-05 17:37:06.069 +07:00 [INF] Executed ViewResult - view Index executed in 13.5149ms.
+2026-07-05 17:37:06.072 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.HealthController.Index (AspNetWeek2.Mvc) in 78.4966ms
+2026-07-05 17:37:06.075 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.HealthController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:37:06.079 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/health - 200 null text/html; charset=utf-8 100.3394ms
+2026-07-05 17:37:20.096 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/AuditLogs - null null
+2026-07-05 17:37:20.101 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.AuditLogsController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:37:20.102 +07:00 [INF] Route matched with {action = "Index", controller = "AuditLogs"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller AspNetLab05.Mvc.Controllers.AuditLogsController (AspNetWeek2.Mvc).
+2026-07-05 17:37:20.149 +07:00 [INF] Executing ViewResult, running view Index.
+2026-07-05 17:37:20.154 +07:00 [INF] Executed ViewResult - view Index executed in 4.7647ms.
+2026-07-05 17:37:20.156 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.AuditLogsController.Index (AspNetWeek2.Mvc) in 51.5872ms
+2026-07-05 17:37:20.158 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.AuditLogsController.Index (AspNetWeek2.Mvc)'
+2026-07-05 17:37:20.159 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/AuditLogs - 200 null text/html; charset=utf-8 63.1326ms
+2026-07-05 17:37:33.866 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/api/books/1 - null null
+2026-07-05 17:37:33.872 +07:00 [INF] Executing endpoint 'HTTP: GET /api/books/{id:int}'
+2026-07-05 17:37:34.034 +07:00 [INF] Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `b`.`Id`, `b`.`Author`, `b`.`CreatedAt`, `b`.`DeletedAt`, `b`.`Description`, `b`.`IsDeleted`, `b`.`Price`, `b`.`RowVersion`, `b`.`StockQuantity`, `b`.`Title`, `b`.`UpdatedAt`
+FROM `Books` AS `b`
+WHERE NOT (`b`.`IsDeleted`) AND (`b`.`Id` = @__id_0)
+LIMIT 1
+2026-07-05 17:37:34.058 +07:00 [INF] Setting HTTP status code 200.
+2026-07-05 17:37:34.109 +07:00 [INF] Writing value of type 'Book' as Json.
+2026-07-05 17:37:34.130 +07:00 [INF] Executed endpoint 'HTTP: GET /api/books/{id:int}'
+2026-07-05 17:37:34.131 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/api/books/1 - 200 null application/json; charset=utf-8 265.0138ms
+2026-07-05 17:37:36.905 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/Books/Trash - null null
+2026-07-05 17:37:36.907 +07:00 [INF] Executing endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Trash (AspNetWeek2.Mvc)'
+2026-07-05 17:37:36.916 +07:00 [INF] Route matched with {action = "Trash", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Trash() on controller AspNetLab05.Mvc.Controllers.BooksController (AspNetWeek2.Mvc).
+2026-07-05 17:37:36.981 +07:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `b`.`Id`, `b`.`Title`, COALESCE(`b`.`DeletedAt`, CURRENT_TIMESTAMP(6)) AS `DeletedAt`
+FROM `Books` AS `b`
+WHERE `b`.`IsDeleted`
+2026-07-05 17:37:36.985 +07:00 [INF] Executing ViewResult, running view Trash.
+2026-07-05 17:37:37.043 +07:00 [INF] Executed ViewResult - view Trash executed in 59.6921ms.
+2026-07-05 17:37:37.045 +07:00 [INF] Executed action AspNetLab05.Mvc.Controllers.BooksController.Trash (AspNetWeek2.Mvc) in 127.5691ms
+2026-07-05 17:37:37.047 +07:00 [INF] Executed endpoint 'AspNetLab05.Mvc.Controllers.BooksController.Trash (AspNetWeek2.Mvc)'
+2026-07-05 17:37:37.048 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/Books/Trash - 200 null text/html; charset=utf-8 143.7325ms
+2026-07-05 17:37:39.768 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5006/api/books/1 - null null
+2026-07-05 17:37:39.771 +07:00 [INF] Executing endpoint 'HTTP: GET /api/books/{id:int}'
+2026-07-05 17:37:39.800 +07:00 [INF] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `b`.`Id`, `b`.`Author`, `b`.`CreatedAt`, `b`.`DeletedAt`, `b`.`Description`, `b`.`IsDeleted`, `b`.`Price`, `b`.`RowVersion`, `b`.`StockQuantity`, `b`.`Title`, `b`.`UpdatedAt`
+FROM `Books` AS `b`
+WHERE NOT (`b`.`IsDeleted`) AND (`b`.`Id` = @__id_0)
+LIMIT 1
+2026-07-05 17:37:39.802 +07:00 [INF] Setting HTTP status code 200.
+2026-07-05 17:37:39.808 +07:00 [INF] Writing value of type 'Book' as Json.
+2026-07-05 17:37:39.811 +07:00 [INF] Executed endpoint 'HTTP: GET /api/books/{id:int}'
+2026-07-05 17:37:39.813 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5006/api/books/1 - 200 null application/json; charset=utf-8 44.5554ms

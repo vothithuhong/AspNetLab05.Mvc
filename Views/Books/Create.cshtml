@@ -1,0 +1,100 @@
+@using AspNetLab05.Mvc.ViewModels
+@model BookCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Book";
+}
+
+<h2>Create Book</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3">
+    </div>
+
+    <div class="mb-3">
+        <label name="Title" class="form-label">
+            Book Title
+        </label>
+
+        <input name="Title"
+               class="form-control" />
+
+        <span asp-validation-for="Title"
+              class="text-danger">
+        </span>
+    </div>
+
+    <div class="mb-3">
+        <label name="Author" class="form-label">
+            Author
+        </label>
+
+        <input name="Author"
+               class="form-control"
+               placeholder="VD: SP-001" />
+
+        <span asp-validation-for="Author"
+              class="text-danger">
+        </span>
+    </div>
+
+    <div class="mb-3">
+        <label name="Price" class="form-label">
+            Price
+        </label>
+
+        <input name="Price"
+               class="form-control" />
+
+        <span asp-validation-for="Price"
+              class="text-danger">
+        </span>
+    </div>
+
+    <div class="mb-3">
+        <label name="StockQuantity"
+               class="form-label">
+            Stock Quantity
+        </label>
+
+        <input name="StockQuantity"
+               class="form-control" />
+
+        <span asp-validation-for="StockQuantity"
+              class="text-danger">
+        </span>
+    </div>
+
+    <div class="mb-3">
+        <label name="Description"
+               class="form-label">
+            Description
+        </label>
+
+        <textarea name="Description"
+                  class="form-control"
+                  rows="4">
+        </textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger">
+        </span>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Save
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

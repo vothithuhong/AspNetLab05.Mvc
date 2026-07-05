@@ -1,0 +1,52 @@
+@using AspNetLab05.Mvc.ViewModels
+
+@model BookListItemViewModel
+
+<div class="container mt-4">
+
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white">
+        <h3>Book Detail</h3>
+    </div>
+
+    <div class="card-body">
+
+        <h2>@Model.Title</h2>
+
+        <p>
+            <strong>Category:</strong>
+            @Model.CategoryName
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            @Model.Price.ToString("N0") VNĐ
+        </p>
+
+        <p>
+            <strong>Stock:</strong>
+            @Model.Stock
+        </p>
+
+        <div class="mt-4">
+
+            <a href="/Orders/Create?id=@Model.Id"
+               class="btn btn-success">
+                Create Order
+            </a>
+
+            <a href="/Books"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>

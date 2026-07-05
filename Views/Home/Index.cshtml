@@ -1,0 +1,80 @@
+<div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p>Books Management System</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="stat-card bg-book">
+            <h5>Book</h5>
+            <div class="stat-number">@Model.TotalBooks</div>
+            <small>All book</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card bg-active">
+            <h5>Active</h5>
+            <div class="stat-number">@Model.ActiveBooks</div>
+            <small>Available book</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card bg-deleted">
+            <h5>Deleted</h5>
+            <div class="stat-number">@Model.DeletedBooks</div>
+            <small>In trash</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card bg-logs">
+            <h5>Logs Today</h5>
+            <div class="stat-number">@Model.TodayLogs</div>
+            <small>Serilog entries</small>
+        </div>
+    </div>
+</div>
+
+<div class="quick-card">
+    <h4 class="mb-4">Quick Links</h4>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a href="/Books" class="quick-btn">
+                📦 booksList
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/Books/Create" class="quick-btn">
+                ➕ Create Book
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/Books/Trash" class="quick-btn">
+                🗑️ Trash
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/AuditLogs" class="quick-btn">
+                📄 Audit Logs
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/health/ready" class="quick-btn">
+                ❤️ Health Check
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/api/books/1" class="quick-btn">
+                🔌 API Demo
+            </a>
+        </div>
+    </div>
+</div>
